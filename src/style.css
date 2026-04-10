@@ -40,6 +40,16 @@ h1, h2, h3, h4 {
   padding: 0 2rem;
 }
 
+/* Base Layout Classes */
+.grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
 /* Glassmorphism Classes */
 .glass {
   background: var(--bg-card);
@@ -66,11 +76,13 @@ h1, h2, h3, h4 {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   transition: var(--transition-smooth);
   cursor: pointer;
   border: none;
   font-family: var(--font-heading);
+  white-space: nowrap;
 }
 
 .btn-primary {
@@ -109,7 +121,7 @@ nav {
 nav.scrolled {
   background: rgba(10, 10, 12, 0.8);
   backdrop-filter: blur(10px);
-  padding: 1rem 0;
+  padding: 0.8rem 0;
   border-bottom: 1px solid var(--glass-border);
 }
 
@@ -126,12 +138,12 @@ nav.scrolled {
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.8rem;
 }
 
 .nav-links {
   display: flex;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 .nav-links a {
@@ -139,7 +151,7 @@ nav.scrolled {
   text-decoration: none;
   font-weight: 500;
   transition: var(--transition-smooth);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .nav-links a:hover {
@@ -148,7 +160,7 @@ nav.scrolled {
 
 /* Sections */
 section {
-  padding: 8rem 0;
+  padding: 6rem 0;
 }
 
 .section-title {
@@ -159,6 +171,26 @@ section {
 .section-title h2 {
   font-size: 3rem;
   margin-bottom: 1rem;
+}
+
+.section-title p {
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Hero Section */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin: 1rem 0 2rem;
 }
 
 /* Animations */
@@ -177,13 +209,89 @@ section {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
-/* Responsiveness */
+/* RESPONSIVENESS */
+
+/* Tablet (max 1024px) */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .hero-grid {
+    gap: 2rem;
+  }
+}
+
+/* Mobile & Small Tablet (max 768px) */
 @media (max-width: 768px) {
+  section {
+    padding: 4rem 0;
+  }
+  
+  .container {
+    padding: 0 1.5rem;
+  }
+
   .nav-links {
-    display: none;
+    display: none; /* simple removal for now, could add mobile menu */
   }
   
   .section-title h2 {
-    font-size: 2rem;
+    font-size: 2.2rem;
+  }
+  
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .hero-title {
+    font-size: 2.8rem;
+  }
+  
+  .hero-grid > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .grid-3, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem;
+    text-align: center;
+  }
+  
+  .footer-grid div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo-footer {
+     align-items: center !important;
+  }
+}
+
+/* Small Mobile (max 480px) */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .hero-grid > div:first-child div {
+    flex-direction: column;
+    width: 100%;
   }
 }

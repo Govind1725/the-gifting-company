@@ -42,12 +42,12 @@ const HomeView = `
     <!-- Hero Section -->
     <section class="hero-section" style="min-height: 90vh; display: flex; align-items: center; background: radial-gradient(circle at top right, rgba(157, 80, 187, 0.1), transparent); position: relative; overflow: hidden;">
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center;">
+        <div class="hero-grid">
           <div>
             <span class="text-gradient" style="font-weight: 600; font-size: 1.1rem; letter-spacing: 0.1em; text-transform: uppercase;">Modern Gifting Solutions</span>
-            <h1 style="font-size: 5rem; line-height: 1.1; margin: 1rem 0 2rem;">Make Every Celebration <br><span class="text-gradient">Memorable</span></h1>
+            <h1 class="hero-title">Make Every Celebration <br><span class="text-gradient">Memorable</span></h1>
             <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 3rem; max-width: 500px;">Experience the future of gifting with our curated selection of premium return gifts, toys, and custom creations in Chennai.</p>
-            <div style="display: flex; gap: 1.5rem;">
+            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
               <a href="#" class="btn btn-primary" data-page="products">Explore Collection <i data-lucide="chevron-right"></i></a>
               <a href="#" class="btn btn-glass" data-page="custom">Custom Orders</a>
             </div>
@@ -78,7 +78,7 @@ const HomeView = `
           <span class="text-gradient">Categories</span>
           <h2>Our Specialized Collections</h2>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+        <div class="grid grid-3">
           <div class="glass" style="overflow: hidden; cursor: pointer; transition: var(--transition-smooth);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
             <img src="/kids.png" alt="Kids Return Gifts" style="width: 100%; height: 250px; object-fit: cover;">
             <div style="padding: 2rem;">
@@ -130,7 +130,7 @@ const HomeView = `
           <span class="text-gradient">Testimonials</span>
           <h2>What Our Clients Say</h2>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+        <div class="grid grid-3">
           <div class="glass" style="padding: 2.5rem;">
             <div style="display: flex; color: gold; margin-bottom: 1rem;">
               <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
@@ -205,7 +205,7 @@ const ProductsView = `
         </div>
 
         <!-- Product Grid -->
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+        <div class="grid grid-4">
           ${Array(8).fill(0).map((_, i) => `
             <div class="glass" style="overflow: hidden; group transition: var(--transition-smooth);">
               <div style="overflow: hidden; position: relative;">
@@ -241,7 +241,7 @@ const OccasionsView = `
           <span class="text-gradient">Events</span>
           <h2>Gifts for Every Occasion</h2>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem;">
+        <div class="grid grid-2">
           <div class="glass" style="padding: 3rem;">
              <i data-lucide="gift" style="width: 48px; height: 48px; color: var(--accent-blue); margin-bottom: 1.5rem;"></i>
              <h3 style="font-size: 2rem; margin-bottom: 1rem;">Birthday Return Gifts</h3>
@@ -324,7 +324,7 @@ const AboutView = `
   <div class="animate-fade-up">
     <section>
       <div class="container">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+        <div class="grid grid-2" style="align-items: center;">
           <div class="glass" style="padding: 1rem; border-radius: 30px;">
              <img src="/hero.png" style="width: 100%; border-radius: 20px; filter: grayscale(1) contrast(1.2);">
           </div>
@@ -359,7 +359,7 @@ const ContactView = `
           <span class="text-gradient">Get In Touch</span>
           <h2>Connect with Us</h2>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem;">
+        <div class="grid grid-2">
            <div class="glass" style="padding: 3rem;">
               <h3 style="margin-bottom: 2rem;">Contact Details</h3>
               <div style="display: flex; flex-direction: column; gap: 2rem;">
@@ -402,9 +402,9 @@ const ContactView = `
 const Footer = `
   <footer class="glass" style="border-radius: 40px 40px 0 0; padding: 6rem 0 2rem; margin-top: 4rem;">
     <div class="container">
-      <div style="display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem;">
+      <div class="grid footer-grid" style="grid-template-columns: 1.5fr 1fr 1fr; margin-bottom: 4rem;">
         <div>
-          <a href="#" class="logo" data-page="home" style="margin-bottom: 2rem; display: flex; flex-direction: column; align-items: start; gap: 1.2rem; text-decoration: none;">
+          <a href="#" class="logo logo-footer" data-page="home" style="margin-bottom: 2rem; display: flex; flex-direction: column; align-items: start; gap: 1.2rem; text-decoration: none;">
             <img src="/logo.png" alt="The Gifting Company Logo" style="height: 80px; width: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-blue); padding: 5px; background: rgba(255,255,255,0.05);">
             <div style="line-height: 1.2;">
               <div style="font-size: 1.8rem; font-weight: 800; color: white;"><span class="text-gradient">THE GIFTING</span></div>
